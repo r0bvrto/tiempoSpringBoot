@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>Consulta del tiempo</h1>
+    <form th:action="@{/tiempo/obtenido}" method="post">
+        <label for="lugar">Lugar:</label>
+        <input type="text" id="lugar" name="lugar" placeholder="Escribe el lugar">
+    
+        <button type="submit">Consultar</button>
+    </form>
+</body>
+</html>

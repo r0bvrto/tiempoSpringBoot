@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tiempo</title>
+</head>
+<body>
+
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: linear-gradient(135deg, #74b9ff, #a29bfe);
+        font-family: Arial, sans-serif;
+    }
+
+    .card {
+        background: white;
+        padding: 30px 40px;
+        border-radius: 15px;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        text-align: center;
+        width: 350px;
+    }
+
+    h1 {
+        margin-bottom: 20px;
+    }
+
+    form {
+        margin-bottom: 20px;
+    }
+
+    input {
+        width: 80%;
+        padding: 10px;
+        border-radius: 8px;
+        border: 1px solid #ccc;
+        margin-bottom: 10px;
+        font-size: 16px;
+    }
+
+    button {
+        padding: 10px 20px;
+        border: none;
+        border-radius: 8px;
+        background: #0984e3;
+        color: white;
+        font-size: 16px;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    button:hover {
+        background: #0652DD;
+    }
+
+    .weather-img {
+        width: 120px;
+        margin: 15px 0;
+    }
+
+    .nombre {
+        font-size: 20px;
+        font-weight: bold;
+        margin: 5px 0;
+    }
+</style>
+
+
+<div class="card">
+    <h1>Consulta del tiempo</h1>
+
+    <form th:action="@{/tiempo/obtenido}" method="post">
+        <input type="text"
+               id="lugar"
+               name="lugar"
+               placeholder="Escribe el lugar"
+               required>
+        <br>
+        <button type="submit">Consultar</button>
+    </form>
+
+    <img th:if="${tiempo == 'Clear'}"
+     th:src="@{/imgs/sun.png}"
+     class="weather-img" />
+
+<img th:if="${tiempo == 'Clouds'}"
+     th:src="@{/imgs/cloudy.png}"
+     class="weather-img" />
+
+<img th:if="${tiempo == 'Rain'}"
+     th:src="@{/imgs/heavy-rain.png}"
+     class="weather-img" />
+
+<img th:if="${tiempo == 'Drizzle'}"
+     th:src="@{/imgs/heavy-rain.png}"
+     class="weather-img" />
+
+<img th:if="${tiempo == 'Thunderstorm'}"
+     th:src="@{/imgs/thunder.png}"
+     class="weather-img" />
+
+<img th:if="${tiempo == 'Snow'}"
+     th:src="@{/imgs/snow.png}"
+     class="weather-img" />
+
+<img th:if="${tiempo == 'Mist'}"
+     th:src="@{/imgs/mist.png}"
+     class="weather-img" />
+
+<img th:if="${tiempo == 'Smoke'}"
+     th:src="@{/imgs/smoke.png}"
+     class="weather-img" />
+
+<img th:if="${tiempo == 'Haze'}"
+     th:src="@{/imgs/haze.png}"
+     class="weather-img" />
+
+<img th:if="${tiempo == 'Dust'}"
+     th:src="@{/imgs/dust.png}"
+     class="weather-img" />
+
+<img th:if="${tiempo == 'Fog'}"
+     th:src="@{/imgs/fog.png}"
+     class="weather-img" />
+
+<img th:if="${tiempo == 'Sand'}"
+     th:src="@{/imgs/sand.png}"
+     class="weather-img" />
+
+<img th:if="${tiempo == 'Ash'}"
+     th:src="@{/imgs/ashes.png}"
+     class="weather-img" />
+
+<img th:if="${tiempo == 'Squall'}"
+     th:src="@{/imgs/heavy-rain.png}"
+     class="weather-img" />
+
+<img th:if="${tiempo == 'Tornado'}"
+     th:src="@{/imgs/typhoon.png}"
+     class="weather-img" />
+
+    <h2 class="nombre" th:text="${lugar}">Lugar</h2>
+    <h2 class="nombre" th:text="${tiempo}">Tiempo</h2>
+    <h2 class="nombre" th:text="${temperatura}">Temperatura</h2>
+
+</div>
+
+</body>
+
+</html>
